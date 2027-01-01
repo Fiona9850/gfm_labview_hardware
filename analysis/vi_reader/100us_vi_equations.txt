@@ -1,0 +1,82 @@
+nets without single source: []
+
+-- indicators
+vbcLL_inputs 2 = vbc[A/AI1]
+vcaLL_inputs 3 = vca[A/AI2]
+vabLL_inputs = vab[A/AI0]
+Finished Late? [i-1] = xData1046.4
+iLB_inputs 6 = iLb[C/AI0]
+iLC_inputs 7 = iLc[C/AI1]
+iLA_inputs 7 = iLa[B/AI2]
+iCO_inputs 4 = iOc[B/AI1]
+iAO_inputs 2 = iOa[A/AI3]
+iBOinputs 3 = iOb[B/AI0]
+VLLcaOriginal = ((vca[A/AI2] - 2)*586.9)
+VLLbc Original = ((vbc[A/AI1] - 2)*586.9)
+VLLab Original = ((vab[A/AI0] - 2)*586.9)
+iL_beta 2 = ((((iLb[C/AI0] - 2)*19.674) - ((iLc[C/AI1] - 2)*19.674))*0.57735)
+IL_ALPHA = ((((iLa[B/AI2] - 2)*19.674) - ((((iLb[C/AI0] - 2)*19.674) + ((iLc[C/AI1] - 2)*19.674))*0.5))*0.666667)
+iOBeta 3 = ((((iOb[B/AI0] - 2)*19.674) - ((iOc[B/AI1] - 2)*19.674))*0.57735)
+iOAlpha 2 = ((((iOa[A/AI3] - 2)*19.674) - ((((iOb[B/AI0] - 2)*19.674) + ((iOc[B/AI1] - 2)*19.674))*0.5))*0.666667)
+iLq = (({IL_ALPHA}*cos(FB4121)) + ({iL_beta 2}*sin(FB4121)))
+va = (({VLLab Original} - {VLLcaOriginal}) / 3)
+vb = (({VLLbc Original} - {VLLab Original}) / 3)
+vc = (({VLLcaOriginal} - {VLLbc Original}) / 3)
+vc_chart = (({VLLcaOriginal} - {VLLbc Original}) / 3)
+vb_chart = (({VLLbc Original} - {VLLab Original}) / 3)
+va_chart = (({VLLab Original} - {VLLcaOriginal}) / 3)
+IL_d = (({IL_ALPHA}*sin(FB4121)) - ({iL_beta 2}*cos(FB4121)))
+IL_q = (({IL_ALPHA}*cos(FB4121)) + ({iL_beta 2}*sin(FB4121)))
+iLd_ref = ((((({Vd_ref} - {vd})*0.08589) + clip(FB5243, lo=-23.61, up=23.61)) + {iOd}) - ({vq}*0.0020735))
+iLq_chart 10 = (({IL_ALPHA}*cos(FB4121)) + ({iL_beta 2}*sin(FB4121)))
+iLd_chart 9 = (({IL_ALPHA}*sin(FB4121)) - ({iL_beta 2}*cos(FB4121)))
+iLq_ref = ((((-({vq})*0.08589) + clip(FB5484, lo=-23.61, up=23.61)) + {iOq}) + ({vd}*0.0020735))
+iOd = (({iOAlpha 2}*sin(FB4121)) - ({iOBeta 3}*cos(FB4121)))
+iOq = (({iOAlpha 2}*cos(FB4121)) + ({iOBeta 3}*sin(FB4121)))
+v_beta = (({vb} - {vc})*0.57735)
+v_alpha = (({va} - (({vb} + {vc})*0.5))*0.666667)
+iOd_chart 8 = (({iOAlpha 2}*sin(FB4121)) - ({iOBeta 3}*cos(FB4121)))
+iOq_chart 8 = (({iOAlpha 2}*cos(FB4121)) + ({iOBeta 3}*sin(FB4121)))
+vd = (({v_alpha}*sin(FB4121)) - ({v_beta}*cos(FB4121)))
+vq_chart 2 = (({v_alpha}*cos(FB4121)) + ({v_beta}*sin(FB4121)))
+vd_chart = (({v_alpha}*sin(FB4121)) - ({v_beta}*cos(FB4121)))
+vq = (({v_alpha}*cos(FB4121)) + ({v_beta}*sin(FB4121)))
+Vd_ref = (((({Q_f}*0.0001) - 0)*-16.942) + 338.85)
+Vd ref = (((({Q_f}*0.0001) - 0)*-16.942) + 338.85)
+P_f = (((((({v_alpha}*{iOAlpha 2}) + ({v_beta}*{iOBeta 3}))*1.5) - FB3399)*0.0188496) + FB3399)
+P_chart = (((((({v_alpha}*{iOAlpha 2}) + ({v_beta}*{iOBeta 3}))*1.5) - FB3399)*0.0188496) + FB3399)
+Q_chart = (((((({v_beta}*{iOAlpha 2}) - ({v_alpha}*{iOBeta 3}))*1.5) - FB3444)*0.0188496) + FB3444)
+iLd = (({IL_ALPHA}*sin(FB4121)) - ({iL_beta 2}*cos(FB4121)))
+Q_f = (((((({v_beta}*{iOAlpha 2}) - ({v_alpha}*{iOBeta 3}))*1.5) - FB3444)*0.0188496) + FB3444)
+iLdq_chart = bundle[{iLd}, {iLd_lim}, {iLq}, {iLq_lim}]
+iLq_lim = clip({iLq_ref}, lo=-23.61, up=23.61)
+W = (314.159 + ((({P_f}*0.0001) - 0)*-1.256637))
+f_chart = ({W}*0.159155)
+f = ({W}*0.159155)
+x+y = (({W}*0.0001) + FB4121)
+theta_chart = rem({x+y},6.283185)
+theta = rem({x+y},6.283185)
+m_abc_chart = (bundle[{v_alpha_inv}, (({v_beta_inv}*0.866025) - ({v_alpha_inv}*0.5)), -((({v_beta_inv}*0.866025) + ({v_alpha_inv}*0.5)))]*0.0025)
+iLd_lim = clip({iLd_ref}, lo=-(sqrt((557.44 - ({iLq_lim}*{iLq_lim})))), up=sqrt((557.44 - ({iLq_lim}*{iLq_lim}))))
+v_alpha_inv = ((cos({theta})*{vq_star}) + (sin({theta})*{vd_star}))
+v_beta_inv = ((sin({theta})*{vq_star}) - (cos({theta})*{vd_star}))
+vq_star = ((((12.566*({iLq_lim} - {iLq})) + clip(FB12158, lo=-400, up=400)) + {vq}) + ({iLd}*1.2566))
+vd_star = ((((({iLd_lim} - {iLd})*12.566) + clip(FB12143, lo=-400, up=400)) + {vd}) - ({iLq}*1.2566))
+vdq_inv_chart = bundle[{vd_star}, {vq_star}]
+AO_volts_chart = clip((((bundle[{v_alpha_inv}, (({v_beta_inv}*0.866025) - ({v_alpha_inv}*0.5)), -((({v_beta_inv}*0.866025) + ({v_alpha_inv}*0.5)))]*0.0025)*2.5) + 2.5), lo=0, up=5)
+alpha_beta_chart = bundle[{v_alpha_inv}, {v_beta_inv}]
+vabc_chart = bundle[{v_alpha_inv}, (({v_beta_inv}*0.866025) - ({v_alpha_inv}*0.5)), -((({v_beta_inv}*0.866025) + ({v_alpha_inv}*0.5)))]
+
+-- feedback
+FB12158 <= ((({iLq_lim} - {iLq})*0.0789568) + clip(FB12158, lo=-400, up=400))  init 0  enable gRef
+FB12143 <= ((({iLd_lim} - {iLd})*0.0789568) + clip(FB12143, lo=-400, up=400))  init 0  enable gRef
+FB5484 <= ((-({vq})*0.0046293) + clip(FB5484, lo=-23.61, up=23.61))  init 0  enable FP:PI_ON
+FB5243 <= ((({Vd_ref} - {vd})*0.0046293) + clip(FB5243, lo=-23.61, up=23.61))  init 0  enable FP:PI_ON
+FB4121 <= rem({x+y},6.283185)  init 0  enable none
+FB3444 <= (((((({v_beta}*{iOAlpha 2}) - ({v_alpha}*{iOBeta 3}))*1.5) - FB3444)*0.0188496) + FB3444)  init 0  enable none
+FB3399 <= (((((({v_alpha}*{iOAlpha 2}) + ({v_beta}*{iOBeta 3}))*1.5) - FB3399)*0.0188496) + FB3399)  init 0  enable none
+
+-- AO
+0 unb1(clip((((bundle[{v_alpha_inv}, (({v_beta_inv}*0.866025) - ({v_alpha_inv}*0.5)), -((({v_beta_inv}*0.866025) + ({v_alpha_inv}*0.5)))]*0.0025)*2.5) + 2.5), lo=0, up=5))
+1 unb2(clip((((bundle[{v_alpha_inv}, (({v_beta_inv}*0.866025) - ({v_alpha_inv}*0.5)), -((({v_beta_inv}*0.866025) + ({v_alpha_inv}*0.5)))]*0.0025)*2.5) + 2.5), lo=0, up=5))
+2 unb3(clip((((bundle[{v_alpha_inv}, (({v_beta_inv}*0.866025) - ({v_alpha_inv}*0.5)), -((({v_beta_inv}*0.866025) + ({v_alpha_inv}*0.5)))]*0.0025)*2.5) + 2.5), lo=0, up=5))
